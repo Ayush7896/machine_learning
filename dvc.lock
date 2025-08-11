@@ -1,0 +1,84 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: 80c07e4bbaec4f952944934bd31b2f83
+      size: 697
+    outs:
+    - path: data/raw
+      hash: md5
+      md5: 6d7c9717b531961233cd66af69381384.dir
+      size: 817597
+      nfiles: 2
+  data_preprocessing:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 6d7c9717b531961233cd66af69381384.dir
+      size: 817597
+      nfiles: 2
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: 35337576fd2fdb89c20060d61182602e
+      size: 2379
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 94e5f89803f9da6e0be502e0765c11ba.dir
+      size: 555834
+      nfiles: 2
+  feature_engineering:
+    cmd: python src/feature_engineering.py
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 94e5f89803f9da6e0be502e0765c11ba.dir
+      size: 555834
+      nfiles: 2
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: d65c048c15c4899603be18ff10d106dd
+      size: 1207
+    outs:
+    - path: data/features
+      hash: md5
+      md5: ad3cbf6734ba223ca640c714e90677e2.dir
+      size: 10398540
+      nfiles: 2
+  model_building:
+    cmd: python src/model_building.py
+    deps:
+    - path: data/features
+      hash: md5
+      md5: ad3cbf6734ba223ca640c714e90677e2.dir
+      size: 10398540
+      nfiles: 2
+    - path: src/model_building.py
+      hash: md5
+      md5: a3efca9d43e21c81c39731b41b9e67ce
+      size: 499
+    outs:
+    - path: model.pkl
+      hash: md5
+      md5: 20abc8b9cc4419c55709d2ea72eea2fc
+      size: 76165
+  model_evaluation:
+    cmd: python src/model_evaluation.py
+    deps:
+    - path: model.pkl
+      hash: md5
+      md5: 20abc8b9cc4419c55709d2ea72eea2fc
+      size: 76165
+    - path: src/model_evaluation.py
+      hash: md5
+      md5: 3a374de8c1623a7b57e2ae4abea4484f
+      size: 882
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: 1ae2bf6982dfb879821d4f3c53aea7c6
+      size: 140
